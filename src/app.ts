@@ -1,13 +1,13 @@
 import express from "express";
-import { errorMiddleware } from "./middlewares/rror.middleware";
-import userRoutes from "./routes/user.routes";
+import { errorMiddleware } from "./middlewares/error.middleware";
+import routes from './routes';
 
 const app = express();
 
 app.use(express.json());
 
 // Routes
-app.use("/api/users", userRoutes);
+app.use('/api/v1', routes);
 
 // Error handler
 app.use(errorMiddleware);
