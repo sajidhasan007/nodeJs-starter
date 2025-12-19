@@ -3,7 +3,7 @@ import { CreateUserInput } from '../validators/user.validation';
 
 export const UserService = {
   async createUser(data: CreateUserInput) {
-    return UserModel.create(data);
+    return UserModel.create(data.body);
   },
 
   async getUsers() {
