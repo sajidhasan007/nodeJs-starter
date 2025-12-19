@@ -1,10 +1,10 @@
 import { ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
-import { AppError } from '../errors/AppError.js';
-import handlePrismaError from '../errors/handlePrismaError.js';
-import handleZodError from '../errors/handleZodError.js';
-import { Prisma } from '../generated/client/client.js';
-import { TErrorSources } from '../interfaces/error.interface.js';
+import { AppError } from '../errors/AppError';
+import handlePrismaError from '../errors/handlePrismaError';
+import handleZodError from '../errors/handleZodError';
+import { Prisma } from '../generated/client/client';
+import { TErrorSources } from '../interfaces/error.interface';
 
 export const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
   let statusCode = 500;

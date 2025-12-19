@@ -1,4 +1,4 @@
-import { TErrorSources, TGenericErrorResponse } from '../interfaces/error.interface.js';
+import { TErrorSources, TGenericErrorResponse } from '../interfaces/error.interface';
 
 const handleCastError = (err: any): TGenericErrorResponse => {
   const errorSources: TErrorSources = [

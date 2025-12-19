@@ -1,7 +1,7 @@
 import { PrismaPg } from '@prisma/adapter-pg';
 import { Pool } from 'pg';
-import { PrismaClient } from '../generated/client/client.js';
-import { ENV } from './env.js';
+import { PrismaClient } from '../generated/client/client';
+import { ENV } from './env';
 
 const pool = new Pool({ connectionString: ENV.DATABASE_URL });
 const adapter = new PrismaPg(pool);

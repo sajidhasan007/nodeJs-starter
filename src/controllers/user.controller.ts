@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
-import { UserService } from '../services/user.service.js';
+import { UserService } from '../services/user.service';
 
-import catchAsync from '../utils/catchAsync.js';
+import catchAsync from '../utils/catchAsync';
 
 export const UserController = {
   create: catchAsync(async (req: Request, res: Response) => {

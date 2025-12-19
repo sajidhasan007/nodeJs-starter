@@ -1,5 +1,5 @@
-import { Prisma } from '../generated/client/browser.js';
-import { TGenericErrorResponse } from '../interfaces/error.interface.js';
+import { Prisma } from '../generated/client/browser';
+import { TGenericErrorResponse } from '../interfaces/error.interface';
 
 const handlePrismaError = (err: Prisma.PrismaClientKnownRequestError): TGenericErrorResponse => {
   let statusCode = 400;

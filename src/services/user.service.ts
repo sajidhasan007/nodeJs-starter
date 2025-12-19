@@ -1,5 +1,5 @@
-import { UserModel } from '../models/user.model.js';
-import { CreateUserInput } from '../validators/user.validation.js';
+import { UserModel } from '../models/user.model';
+import { CreateUserInput } from '../validators/user.validation';
 
 export const UserService = {
   async createUser(data: CreateUserInput) {

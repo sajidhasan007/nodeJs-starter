@@ -1,6 +1,6 @@
 import express, { Application, Request, Response } from 'express';
-import { errorMiddleware } from './middlewares/error.middleware.js';
-import router from './routes/index.js';
+import { errorMiddleware } from './middlewares/error.middleware';
+import router from './routes';
 
 const app: Application = express();
 
