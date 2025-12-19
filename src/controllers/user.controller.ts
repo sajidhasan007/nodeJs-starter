@@ -1,14 +1,24 @@
 import { Request, Response } from 'express';
-import { UserService } from '../services/user.service';
+import { UserService } from '../services/user.service.js';
+
+import catchAsync from '../utils/catchAsync.js';
 
 export const UserController = {
-  async create(req: Request, res: Response) {
+  create: catchAsync(async (req: Request, res: Response) => {
     const user = await UserService.createUser(req.body);
-    return res.status(201).json(user);
-  },
+    return res.status(201).json({
+      success: true,
+      message: 'User created successfully',
+      data: user,
+    });
+  }),
 
-  async getAll(req: Request, res: Response) {
+  getAll: catchAsync(async (req: Request, res: Response) => {
     const users = await UserService.getUsers();
-    return res.json(users);
-  },
+    return res.json({
+      success: true,
+      message: 'Users retrieved successfully',
+      data: users,
+    });
+  }),
 };

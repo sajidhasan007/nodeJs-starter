@@ -1,4 +1,4 @@
-import prisma from '../config/database';
+import prisma from '../config/database.js';
 
 export const UserModel = {
   create(data: { name: string; email: string }) {
