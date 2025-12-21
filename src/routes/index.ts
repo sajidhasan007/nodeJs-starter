@@ -6,9 +6,9 @@ const router = express.Router();
 const moduleRoutes = [
   {
     path: '/users',
-    router:userRoutes   
-  }
-]
+    router: userRoutes,
+  },
+];
 
 moduleRoutes.forEach((moduleRoute) => {
   router.use(moduleRoute.path, moduleRoute.router);
