@@ -5,6 +5,7 @@ import handlePrismaError from '../errors/handlePrismaError';
 import handleZodError from '../errors/handleZodError';
 import { Prisma } from '../generated/client/client';
 import { TErrorSources } from '../interfaces/error.interface';
+import logger from '../utils/logger';
 
 export const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
   let statusCode = 500;
@@ -45,11 +46,18 @@ export const errorMiddleware: ErrorRequestHandler = (err, req, res, next) => {
     ];
   }
 
+  logger.error({
+    message,
+    statusCode,
+    errorSources,
+    stack: err?.stack,
+  });
+
   res.status(statusCode).json({
     success: false,
     message,
     errorSources,
     // stack: config.NODE_ENV === 'development' ? err?.stack : null,
-     stack: err?.stack,
+    stack: err?.stack,
   });
 };
